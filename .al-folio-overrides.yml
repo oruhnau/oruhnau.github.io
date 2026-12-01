@@ -32,13 +32,13 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/about.liquid
     upstream_sha256: 2c28eb83b71fe65f252202c11f0b4a19a9b6f1faccdc870b4f91c4ea51d0c6f1
-    local_sha256: ab048cf854fc4e57c2ceabeae76e8f959b8b0f958957805f07135f75683f649d
+    local_sha256: 7fff25e2162e2948a8a1d6420b651ca3ff5fb210467cceeb45dfd395048c6a92
     acknowledged_at: "2026-12-01"
     note: >-
       Drops the font-weight-bold wrapper around the first name in the
       Home page's <h1> title, and points the "selected publications" link
       to /research/ (2026-11-21), and makes the "news" heading plain text
-      because /news/ is not built (2026-12-01); heading capitalized to "News" with 1rem/2rem inline margins so the spacing matches the Research page section headings (2026-12-01, hand-computed local_sha256). Upstream content reconstructed from the
+      because /news/ is not built (2026-12-01); heading capitalized to "News" with 2rem/2rem inline margins (larger gap above, per user) (2026-12-01, hand-computed local_sha256). Upstream content reconstructed from the
       al_folio_core 1.0.15 source, not verified via `bundle exec al-folio
       upgrade overrides audit` — run that command to true up this record.
   _sass/_variables.scss:
@@ -50,7 +50,21 @@ overrides:
     acknowledged_at: "2026-12-01"
     note: >-
       Sets $purple-color (the light-mode --global-theme-color / link and hover
-      color) to the CV blue #004f90 instead of #b509ac. Copied from the
-      al-folio-core main branch (1.0.16), not the pinned 1.0.15 tag; hashes
+      color) to the CV blue #004f90 instead of #b509ac. Identical in
+      al-folio-core 1.0.15 and 1.0.16. Only takes effect together with the
+      local _sass/_themes.scss copy; hashes
       hand-computed — run `bundle exec al-folio upgrade overrides audit` to
       true up this record.
+  _sass/_themes.scss:
+    owner: al_folio_core
+    gem_version: 1.0.15
+    upstream_path: _sass/_themes.scss
+    upstream_sha256: b581e43dcfbf21c14f388e2b585474c886fad62f6b5a0444f7832e7f69745f1f
+    local_sha256: e925f8d3076db2f6fccf280abc60572e4175a3721fd91cc558ba7d7798619254
+    acknowledged_at: "2026-12-01"
+    note: >-
+      Verbatim copy of the 1.0.15 file plus a header comment. Needed because
+      the gem's _themes.scss resolves `@use "variables"` relative to itself
+      (the gem's _variables.scss), so the local _variables.scss override alone
+      had no effect. Hashes hand-computed — run `bundle exec al-folio upgrade
+      overrides audit` to true up this record.
