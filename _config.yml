@@ -182,7 +182,7 @@ collections:
   news:
     defaults:
       layout: post
-    output: true
+    output: false # inline one-liners on the landing page only; no per-item pages
   projects:
     output: true
   teachings:
@@ -233,7 +233,6 @@ exclude:
   # al-folio demo content (kept on disk, but not built or listed in the sitemap)
   - _posts
   - _projects
-  - _news
   - _teachings
   - _pages/news.md
   - _pages/plugins.md
