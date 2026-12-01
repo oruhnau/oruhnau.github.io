@@ -32,13 +32,13 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/about.liquid
     upstream_sha256: 2c28eb83b71fe65f252202c11f0b4a19a9b6f1faccdc870b4f91c4ea51d0c6f1
-    local_sha256: 7fff25e2162e2948a8a1d6420b651ca3ff5fb210467cceeb45dfd395048c6a92
+    local_sha256: 5505fed30588a094b186555d4bdc01d15be8a0350d2fb81d05d99ea5f90657bf
     acknowledged_at: "2026-12-01"
     note: >-
       Drops the font-weight-bold wrapper around the first name in the
       Home page's <h1> title, and points the "selected publications" link
       to /research/ (2026-11-21), and makes the "news" heading plain text
-      because /news/ is not built (2026-12-01); heading capitalized to "News" with 2rem/2rem inline margins (larger gap above, per user) (2026-12-01, hand-computed local_sha256). Upstream content reconstructed from the
+      because /news/ is not built (2026-12-01); heading capitalized to "News" with inline margins 2.625rem above (≈60 px visible gap, per user) / 2rem below (2026-12-01, hand-computed local_sha256). Upstream content reconstructed from the
       al_folio_core 1.0.15 source, not verified via `bundle exec al-folio
       upgrade overrides audit` — run that command to true up this record.
   _sass/_variables.scss:
